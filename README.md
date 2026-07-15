@@ -39,3 +39,28 @@ python3 paper_fetcher.py -t "Attention Is All You Need"
 ## Save Location
 By default, all PDFs are saved to:
 `~/Documents/Research Papers/`
+
+## Integrating with AI Coding Assistants (Antigravity CLI, Claude Code, OpenCode)
+
+Aap is tool ko apne AI assistants (jaise Antigravity CLI, Claude Code, ya OpenCode) ke sath connect karke automatically research papers download karwa sakte hain.
+
+### 1. Set up an Alias (Highly Recommended)
+AI assistants ko is script ka path yaad na rakhna pade, iske liye apne bash/zsh profile mein ek global alias add karein:
+
+Open your `~/.bashrc` or `~/.zshrc` and add this line:
+```bash
+alias fetch-paper="python3 ~/paper_fetcher/paper_fetcher.py"
+```
+Profile reload karein:
+```bash
+source ~/.bashrc
+```
+
+### 2. Prompting the AI
+Ab aap kisi bhi project mein kaam karte waqt apne AI assistant ko command run karne ke liye prompt de sakte hain. AI automatic aapke bash execution tool ka use karke script trigger karega:
+
+**Example Prompts for AI:**
+- *"Run the local `fetch-paper` command to download the paper 'Attention Is All You Need'."*
+- *"Mera local tool `fetch-paper` run karke DOI '10.1145/3065386' wala paper download karo."*
+
+AI paper ko download karega aur aapke local folder `~/Documents/Research Papers/` se check karke usko direct analyze kar sakega.
